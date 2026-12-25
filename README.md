@@ -52,3 +52,6 @@ See `image-maker/` — a Bun + `sharp` tool that splits an image into 8×8 tiles
 ## License
 
 GPL-3.0 (see LICENSE)
+
+---
+Ce projet est développé avec [OpenCode](https://opencode.ai).
