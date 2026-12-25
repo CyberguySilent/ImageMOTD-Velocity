@@ -1,42 +1,41 @@
 # ImageMOTD
 
-[![Java](https://img.shields.io/badge/Java-17-green.svg)](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html)
-[![Velocity 4.x](https://img.shields.io/badge/Velocity-4.x-blue.svg)]()
+[![Java 21](https://img.shields.io/badge/Java-21-green.svg)](https://www.oracle.com/java/technologies/javase-jdk21-downloads.html)
+[![Velocity 3.5.1](https://img.shields.io/badge/Velocity-3.5.1-blue.svg)](https://velocitypowered.com/)
 
 [Preview of the MOTD](image.png)
 
-An image based MOTD (Message of the Day) generator for Minecraft server plugins using [Mineskin](https://mineskin.org/) and [Velocity](https://velocitypowered.com/), with an API available as commands for developers.
+An image based MOTD (Message of the Day) generator for Minecraft server proxies using [Velocity](https://velocitypowered.com/), with an API available as commands for developers.
+
+The plugin reads an image (`plugins/ImageMOTD/images/image.png`), converts it to a coloured text grid (one `█` character per cell, mapped to the closest Minecraft chat colour), and applies it to every server-list ping via `ProxyPingEvent`.
 
 - **Version:** 1.1.0
 - **Main class:** `me.nos1qnal.imagemotd.q`
-- **API Velocity 4.x**
-- **Build via Gradle (`build.gradle`) — Java 17**
+- **API Velocity 3.5.1**
+- **Build via Gradle (`build.gradle`) — Java 21**
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| `/imagemotd generate` | Generate and cache the MOTD image list from the provided image |
-| `/imagemotd status` | Show the current cached state / image URL |
-| `/imagemotd reload` | Reload sprites / cache from the txt file |
+| `/imagemotd generate` | Generate and cache the MOTD from the provided image |
+| `/imagemotd status` | Show the current cached state / image URL / size |
+| `/imagemotd reload` | Regenerate the MOTD from the image |
 
 Usage examples:
 ```
-/imagemotd status
-/imagemotd generate --image=image.png
-/imagemotd reload
+ /imagemotd status
+ /imagemotd generate
+ /imagemotd reload
 ```
 
 ## Build
 
-The project is built with standard Maven/Gradle `java` module setup on **Java 17**:
+The project is built with Gradle on **Java 21**:
 ```bash
 ./gradlew build
-# or, if you are not in a git worktree:
-cd src && ./gradlew build
 ```
-Run the resulting artifact through your launcher or Velocity API client that uses
-the `me.nos1qnal.imagemotd.q` main class.
+The resulting JAR is in `build/libs/`. Drop it into your Velocity `plugins/` folder.
 
 ## Repository
 
@@ -44,7 +43,11 @@ This repository is mirrored at: https://github.com/CyberguySilent/ImageMOTD-Velo
 
 ## Status (v1.1.0)
 
-This build is a functional skeleton: the `/imagemotd` command is registered and wired to the Velocity lifecycle (`ProxyInitializeEvent` / `ProxyShutdownEvent`), but `generate` and `status` are placeholders — the actual image-to-MOTD rendering is not implemented in this repository's source.
+The `/imagemotd` command is registered and wired to the Velocity lifecycle (`ProxyInitializeEvent` / `ProxyPingEvent` / `ProxyShutdownEvent`). `generate`, `status` and `reload` are fully implemented: the image-to-MOTD rendering runs at startup and on each server-list ping.
+
+## image-maker (optional)
+
+See `image-maker/` — a Bun + `sharp` tool that splits an image into 8×8 tiles, generates MineSkin-compatible 64×64 skin PNGs, uploads them to MineSkin, and writes the skin URLs to a `.txt` file for use with the Paper port (`plugin/` in the original tgb20/ImageMOTD repository).
 
 ## License
 
