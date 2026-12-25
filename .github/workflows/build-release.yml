@@ -33,7 +33,7 @@ jobs:
             ${{ runner.os }}-gradle-
       
       - name: Build with Gradle
-        run: ./gradlew build --no-daemon
+        run: ./gradlew jar --no-daemon
       
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
